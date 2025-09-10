@@ -60,11 +60,7 @@ const PackageCard = ({ row, onEdit, onDelete, onView, onTogglePublish }) => {
                 cursor: 'pointer',
                 '&:hover': { boxShadow: 3 },
             }}
-            onClick={(e) => {
-                if (e.defaultPrevented) return;
-                onView(row);
-            }}
-
+            onClick={() => onView(row)}
         >
             <Box sx={{ position: 'relative' }}>
                 <CardMedia
@@ -76,10 +72,7 @@ const PackageCard = ({ row, onEdit, onDelete, onView, onTogglePublish }) => {
 
                 {user?.role !== UserRole?.SK_ADMIN && user?.role !== UserRole?.SK_EMPLOYEE && (
                     <IconButton
-                        onClick={(e) => {
-                            e.stopPropagation();
-                            handleMenuClick(e);
-                        }}
+                        onClick={handleMenuClick}
                         sx={{
                             position: 'absolute',
                             top: 8,
@@ -173,8 +166,8 @@ const PackageCard = ({ row, onEdit, onDelete, onView, onTogglePublish }) => {
                                 checked={row?.isPublished}
                                 size="small"
                                 color="success"
-                                onClick={(e) => e.stopPropagation()}
                                 onChange={handleToggle}
+
                             />
                         )}
                     </Stack>

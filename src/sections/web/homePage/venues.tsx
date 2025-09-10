@@ -1,71 +1,44 @@
 import { Box, Button, Card, Typography } from '@mui/material';
 import VenueCard from './venue-card';
-import { venueServices } from 'src/request';
-import { useEffect, useState } from 'react';
 
-export default function VenueView() {
-    const [page, setPage] = useState(0);
-    const [rowsPerPage, setRowsPerPage] = useState(8);
-    const [loading, setLoading] = useState<boolean>(true);
+export function VenueView({ venues }: { venues: any[] }) {
+  if (!venues?.length) return null;
 
-    const [venueData, setVenueData] = useState({
-        data: [],
-        limit: 0,
-        total: 0,
-        skip: 0,
-    });
+  console.log(venues);
 
-    const loadData = (limit = rowsPerPage, skip = rowsPerPage * page) => {
-        setLoading(true);
-        const query: any = {
-            $limit: limit,
-            $skip: skip,
-            parent: null
-        };
+  return (
+    <Card sx={{ borderRadius: 0, overflow: 'hidden', p: 2, pb: 2, mb: 4, boxShadow: 'none' }}>
+      <Box display="flex" justifyContent="space-between" alignItems="center" mb={2}>
+        <Typography variant="subtitle2" fontWeight={600}>
+          Trending venues near you
+        </Typography>
+        <Button variant="text" sx={{ color: 'error.main', fontWeight: 600 }}>
+          View All
+        </Button>
+      </Box>
 
-        venueServices
-            .find(query)
-            .then((res) => setVenueData(res))
-            .finally(() => setLoading(false));
-    };
-
-    useEffect(() => {
-        loadData(rowsPerPage, page * rowsPerPage);
-    }, [page, rowsPerPage]);
-
-    return (
-        <Card sx={{ borderRadius: 0, overflow: 'hidden', p: 2, boxShadow: 'none' }}>
-            <Box display="flex" justifyContent="space-between" alignItems="center" mb={2}>
-                <Typography variant="subtitle2" fontWeight={600}>
-                    Popular Venues
-                </Typography>
-                <Button variant="text" sx={{ color: 'error.main', fontWeight: 600 }}>
-                    View All
-                </Button>
-            </Box>
-
-            <Box
-                sx={{
-                    display: 'flex',
-                    overflowX: 'auto',
-                    gap: 2,
-                    pb: 1,
-                    scrollSnapType: 'x mandatory',
-                    '&::-webkit-scrollbar': { display: 'none' },
-                }}
-            >
-                {venueData?.data?.map((venue: any, index: number) => (
-                    <Box
-                        key={venue._id || index}
-                        sx={{
-                            flex: '0 0 calc(25% - 16px)',
-                            scrollSnapAlign: 'start',
-                        }}
-                    >
-                        <VenueCard venue={venue} />
-                    </Box>
-                ))}
-            </Box>
-        </Card>
-    );
+      <Box
+        sx={{
+          display: 'flex',
+          overflowX: 'auto',
+          gap: 2,
+          pb: 1,
+          scrollSnapType: 'x mandatory',
+          '&::-webkit-scrollbar': { display: 'none' },
+        }}
+      >
+        {venues.map((venue, index) => (
+          <Box
+            key={venue._id || index}
+            sx={{
+              flex: '0 0 calc(25% - 16px)',
+              scrollSnapAlign: 'start',
+            }}
+          >
+            <VenueCard venue={venue} />
+          </Box>
+        ))}
+      </Box>
+    </Card>
+  );
 }

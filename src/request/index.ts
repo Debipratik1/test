@@ -152,29 +152,20 @@ export const blockCalendarService = new AuthService(services.calendarBlock);
 export const userService = new Service(services.users);
 export const stateService = new Service(services.state);
 export const countryService = new Service(services.country);
-
 export const amenitiesService = new Service(services.amenities);
 export const adminDashboardService = new Service(services.adminDashboard);
 export const vendorDashboardService = new Service(services.vendorDashboard);
 export const venueDashboardService = new Service(services.venueDashboard);
-
 export const GetFormService = new Service(services.getForm);
-
 export const menuService = new Service(services.menu);
 export const menuItemService = new Service(services.menuItem);
-
-
 export const cityService = new Service(services.city);
 export const contactService = new Service(services.contactForm);
-
-
 export const appUserService = new Service(services.appuser);
 export const vendorService = new Service(services.vendors);
 export const categoryService = new Service(services.category);
 export const formFieldService = new Service(services.formFileds);
-
 export const eventCategoryService = new Service(services.eventCategory);
-
 export const venueCategoryService = new Service(services.venueCategory);
 export const uploadService = new Service(services.upload);
 export const bannerServices = new Service(services.banner);

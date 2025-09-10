@@ -1,46 +1,20 @@
-'use client';
-
-import { Avatar, Button } from '@mui/material';
-import { Box, Card, Typography } from '@mui/material';
-import { useEffect, useState } from 'react';
+import { Box, Card, Typography, Button } from '@mui/material';
 import config from 'src/lib';
-import { categoryService } from 'src/request';
 
-export function AddOnView() {
-  const [loading, setLoading] = useState<boolean>(true);
-  const [serviceCategory, setServiceCategory] = useState<any[]>([]);
-
-  const loadData = () => {
-    setLoading(true);
-    categoryService
-      .find()
-      .then((res) => {
-        setServiceCategory(res?.data || res || []);
-        setLoading(false);
-      })
-      .catch(() => {
-        setLoading(false);
-      });
-  };
-
-  useEffect(() => {
-    loadData();
-  }, []);
-
-  if (loading || !serviceCategory.length) return null;
+export function AddOnView({ addOns }: { addOns: any[] }) {
+  if (!addOns.length) return null;
 
   return (
     <Box sx={{ py: 3 }}>
       <Card sx={{ px: 3, py: 2, borderRadius: 0, boxShadow: 'none' }}>
         <Box display="flex" justifyContent="space-between" alignItems="center" mb={2}>
           <Typography variant="subtitle2" fontWeight={600}>
-            Popular Services
+            Popular Add-On Services
           </Typography>
           <Button variant="text" sx={{ color: 'error.main', fontWeight: 600 }}>
             View All
           </Button>
         </Box>
-
         <Box
           sx={{
             display: 'flex',
@@ -50,8 +24,19 @@ export function AddOnView() {
             '&::-webkit-scrollbar': { display: 'none' },
           }}
         >
-          {serviceCategory.map((item, idx) => (
-            <Box key={item._id || idx} textAlign="center" flexShrink={0}>
+          {addOns.map((item, idx) => (
+            <Box
+              key={item._id || idx}
+              textAlign="center"
+              flexShrink={0}
+              sx={{
+                cursor: 'pointer',
+                '&:hover img': {
+                  transform: 'scale(1.05)',
+                  transition: 'transform 0.3s ease-in-out',
+                },
+              }}
+            >
               <Box
                 component="img"
                 src={`${config?.cdnUrl}${item.image}`}
@@ -80,7 +65,6 @@ export function AddOnView() {
               >
                 {item.name}
               </Typography>
-
             </Box>
           ))}
         </Box>
