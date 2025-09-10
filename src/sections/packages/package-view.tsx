@@ -108,13 +108,14 @@ export function PackageView() {
             });
 
             await packageService.patch(row._id, { isPublished: !row.isPublished });
-            enqueueSnackbar(`Package ${!row.isPublished ? 'published' : 'unpublished'} successfully`, {
+            enqueueSnackbar(`Form ${!row.isPublished ? 'published' : 'unpublished'} successfully`, {
                 variant: 'success',
             });
 
             loadData();
         } catch (error) {
             if (error !== 'cancel') {
+                enqueueSnackbar('Something went wrong', { variant: 'error' });
             }
         }
     };
