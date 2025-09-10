@@ -1,0 +1,68 @@
+{
+  "primary": {
+    "lighter": "#e8fff1",
+    "light": "#5BE49B",
+    "main": "#59bc87",
+    "dark": "#007867",
+    "darker": "#0e3a2f",
+    "contrastText": "#000000"
+  },
+  "secondary": { 
+    "lighter": "#e8fff1",
+    "light": "#a8ffcc",
+    "main": "#a8ffcc",
+    "dark": "#59bc87",
+    "darker": "#419468",
+    "contrastText": "#000000"
+  },
+  "info": {
+    "lighter": "#CAFDF5",
+    "light": "#61F3F3",
+    "main": "#2d71d7",
+    "dark": "#006C9C",
+    "darker": "#003768",
+    "contrastText": "#FFFFFF"
+  },
+  "success": {
+    "lighter": "#D3FCD2",
+    "light": "#77ED8B",
+    "main": "#37d002",
+    "dark": "#118D57",
+    "darker": "#065E49",
+    "contrastText": "#ffffff"
+  },
+  "warning": {
+    "lighter": "#FFF5CC",
+    "light": "#FFD666",
+    "main": "#ec6513",
+    "dark": "#B76E00",
+    "darker": "#7A4100",
+    "contrastText": "#FFFFFF"
+  },
+  "error": {
+    "lighter": "#FFE9D5",
+    "light": "#FFAC82",
+    "main": "#e82b37",
+    "dark": "#B71D18",
+    "darker": "#7A0916",
+    "contrastText": "#FFFFFF"
+  },
+  "grey": {
+    "50": "#e4e4e4",
+    "100": "#d8d8d8",
+    "200": "#c4c6c7",
+    "300": "#9e9fa0",
+    "400": "#8e8f90",
+    "500": "#7c7d7e",
+    "600": "#5a5b5c",
+    "700": "#464748",
+    "750": "#3c3d3e",
+    "800": "#303132",
+    "850": "#232425",
+    "900": "#161718"
+  },
+  "common": {
+    "black": "#000000",
+    "white": "#FFFFFF"
+  }
+}

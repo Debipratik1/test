@@ -1,0 +1,8 @@
+export enum UserRole {
+  USER = 1,
+  EVENT_MANAGER = 4095,
+  VENDOR_EMPLOYEE = 9091,
+  VENDOR_ADMIN = 9191,
+  SK_EMPLOYEE = 16303,
+  SK_ADMIN = 16383,
+}

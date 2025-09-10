@@ -1,0 +1,53 @@
+{
+  "authentication": "/authentication",
+  "users": "/users",
+  "appuser": "/app-users",
+  "vendors": "/vendor",
+  "banner": "/homepage-banners",
+  "category": "/service-category",
+  "eventCategory": "/event-category",
+  "venueCategory": "/venue-category",
+  "state": "/state",
+  "country": "/country",
+  "getForm": "/get-form",
+  "city": "/city",
+  "amenities": "/amenities",
+  "adminDashboard": "/dashboard/admin",
+  "vendorDashboard": "/dashboard/vendor",
+  "venueDashboard": "/dashboard/admin",
+  "upload":"/file-upload",
+  "venue":"/venue",
+  "otpSendService":"/users/send-otp",
+  "otpVerifyService":"/users/verify-otp",
+  "vendorKyc":"/vendor/kyc",
+  "menu":"/menu",
+  "package":"/package",
+  "addons":"/add-on",
+  "decor":"/decor",
+  "contactForm":"/contact-form",
+  "faq":"/faq",
+  "venueCalendar":"/venue/calendar",
+  "calendarBlock":"/calendar-block",
+  "rating":"/ratings",
+  "formFileds":"/form-fields",
+
+
+
+
+
+
+
+
+  "menuItem":"/menu-item"
+
+
+
+
+
+
+
+
+
+
+}
+
